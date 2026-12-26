@@ -1,9 +1,288 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello World</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doomsday Movie Feedback 😂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #090909, #252525, #4b1010);
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #171717;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #ff4747;
+    box-shadow: 0 0 30px #ff252540;
+}
+
+h1 {
+    text-align: center;
+    color: #ff4747;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bbb;
+    margin: 12px 0 25px;
+}
+
+.disclaimer {
+    background: #292020;
+    border: 1px dashed #ff4747;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    color: #ffbaba;
+    font-weight: bold;
+}
+
+.question {
+    margin: 23px 0;
+}
+
+.question h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.option {
+    background: #292929;
+    border: 1px solid #555;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: #ff4747;
+}
+
+.option.selected {
+    background: #ff4747;
+    border-color: #ff4747;
+    color: white;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #555;
+    background: #252525;
+    color: white;
+    margin-top: 10px;
+    outline: none;
+    font-family: inherit;
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+.submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 12px;
+    background: #ff3636;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #d92323;
+    transform: scale(1.02);
+}
+
+#result {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: #292020;
+    border-radius: 15px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    margin-top: 25px;
+    font-size: 12px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Hello World!</h1>
+
+<div class="container">
+
+    <h1>💀 DOOMSDAY 💀</h1>
+    <p class="subtitle">Officially Unofficial Movie Review</p>
+
+    <div class="disclaimer">
+        🚨 IMPORTANT DISCLAIMER 🚨<br>
+        I went with a GIRL FRIEND.<br>
+        NOT my GIRLFRIEND. 😂<br>
+        Please don't create unnecessary love stories!
+    </div>
+
+    <div class="question">
+        <h3>1. How was the movie? 🎬</h3>
+        <div class="options" data-name="movie">
+            <button class="option">🔥 Mind Blowing</button>
+            <button class="option">😎 Good</button>
+            <button class="option">🥱 Almost Slept</button>
+            <button class="option">💀 Doomsday for my money</button>
+        </div>
+    </div>
+
+    <div class="question">
+        <h3>2. How was the company? 😂</h3>
+        <div class="options" data-name="company">
+            <button class="option">🤣 Full Entertainment</button>
+            <button class="option">😌 Good Friend</button>
+            <button class="option">🤐 Mostly Silent</button>
+            <button class="option">👀 Better than the movie</button>
+        </div>
+    </div>
+
+    <div class="question">
+        <h3>3. Who enjoyed more?</h3>
+        <div class="options" data-name="enjoyment">
+            <button class="option">🙋 Obviously Me</button>
+            <button class="option">👩 Obviously Her</button>
+            <button class="option">🤝 Both of us</button>
+            <button class="option">😴 Nobody</button>
+        </div>
+    </div>
+
+    <div class="question">
+        <h3>4. Was this movie worth the money? 💸</h3>
+        <div class="options" data-name="money">
+            <button class="option">💯 Every Rupee</button>
+            <button class="option">👍 Somehow Yes</button>
+            <button class="option">😭 Refund Please</button>
+        </div>
+    </div>
+
+    <div class="question">
+        <h3>5. Will you come for another movie? 🍿</h3>
+        <div class="options" data-name="next">
+            <button class="option">😍 Definitely</button>
+            <button class="option">😂 If you pay</button>
+            <button class="option">🤔 Let me think</button>
+            <button class="option">🏃 Never Again</button>
+        </div>
+    </div>
+
+    <div class="question">
+        <h3>6. Any special comments? 😜</h3>
+        <textarea id="comments" placeholder="Movie review, complaints, roasting, anything..."></textarea>
+    </div>
+
+    <button class="submit" onclick="submitFeedback()">
+        Submit Official Feedback 🚀
+    </button>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        Made with 😂 | No Girlfriend Claims Were Made During This Movie
+    </div>
+
+</div>
+
+<script>
+const answers = {};
+
+document.querySelectorAll(".options").forEach(group => {
+    group.querySelectorAll(".option").forEach(button => {
+        button.addEventListener("click", () => {
+            group.querySelectorAll(".option").forEach(b =>
+                b.classList.remove("selected")
+            );
+
+            button.classList.add("selected");
+            answers[group.dataset.name] = button.innerText;
+        });
+    });
+});
+
+function submitFeedback() {
+    const questions = ["movie", "company", "enjoyment", "money", "next"];
+
+    const missing = questions.some(q => !answers[q]);
+
+    if (missing) {
+        alert("Oi! Answer all questions first 😂");
+        return;
+    }
+
+    const comments = document.getElementById("comments").value;
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>🎉 FEEDBACK RECEIVED 🎉</h2>
+        <p><b>Movie:</b> ${escapeHTML(answers.movie)}</p>
+        <p><b>Company:</b> ${escapeHTML(answers.company)}</p>
+        <p><b>Enjoyment:</b> ${escapeHTML(answers.enjoyment)}</p>
+        <p><b>Money:</b> ${escapeHTML(answers.money)}</p>
+        <p><b>Next Movie:</b> ${escapeHTML(answers.next)}</p>
+        <p><b>Comments:</b> ${escapeHTML(comments || "No comments. Suspicious silence! 😂")}</p>
+        <br>
+        <h3>📢 FINAL VERDICT</h3>
+        <p>Movie completed. Friendship survived.</p>
+        <p>No relationship confirmed. No rumours allowed. 🤣</p>
+        <h2>THANK YOU! 🍿</h2>
+    `;
+
+    result.scrollIntoView({ behavior: "smooth" });
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+</script>
+
 </body>
 </html>
