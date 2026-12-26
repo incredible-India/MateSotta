@@ -1,288 +1,392 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doomsday Movie Feedback 😂</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doomsday: The Feedback Decree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="doom-bg.jpg">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --night: #050a07;
+    --panel: #0a1710f2;
+    --lead: #24402f;
+    --glass: #7fe08a;
+    --glass-pale: #dcf7d6;
+    --bronze: #d98a3d;
+    --text: #e9f2e6;
+    --muted: #a9bfae;
+    --display: "Grenze Gotisch", "Old English Text MT", Georgia, serif;
 }
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); color-scheme: dark; }
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #090909, #252525, #4b1010);
-    color: white;
+    font: 400 18px/1.5 "Alegreya Sans", "Segoe UI", sans-serif;
+    color: var(--text);
     min-height: 100vh;
-    padding: 25px 15px;
 }
 
-.container {
-    max-width: 600px;
-    margin: auto;
-    background: #171717;
-    padding: 30px;
-    border-radius: 20px;
-    border: 1px solid #ff4747;
-    box-shadow: 0 0 30px #ff252540;
+/* Wallpaper: clear behind the disclaimer, dimmed behind the form */
+.backdrop {
+    position: fixed; inset: 0; z-index: -1;
+    background: url("doom-bg.jpg") 52% 22% / cover no-repeat;
 }
+.backdrop::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, #050a0700 25%, #050a07d9 62%, #050a07 100%);
+    transition: background-color .7s;
+}
+body.reading .backdrop::after { background-color: #050a07b8; }
 
-h1 {
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+
+/* Screen 1: disclaimer */
+.decree {
+    min-height: 100vh; min-height: 100svh;
+    max-width: 660px; margin: auto;
+    padding: 42vh 22px 36px;
+    display: flex; flex-direction: column; justify-content: flex-end;
     text-align: center;
-    color: #ff4747;
-    font-size: 30px;
 }
+.decree h1 { font-size: clamp(50px, 13vw, 88px); color: var(--glass-pale); text-shadow: 0 2px 28px #000; }
+.decree .claim { font-size: clamp(21px, 5.4vw, 27px); line-height: 1.35; margin-top: 16px; text-wrap: balance; }
+.claim s { color: var(--muted); text-decoration-color: var(--bronze); text-decoration-thickness: 3px; }
+.claim strong { color: var(--glass); }
+.decree .fine { color: var(--muted); margin: 14px auto 26px; max-width: 50ch; }
 
-.subtitle {
-    text-align: center;
-    color: #bbb;
-    margin: 12px 0 25px;
+.btn {
+    font: 700 20px/1.2 "Alegreya Sans", "Segoe UI", sans-serif;
+    color: #1d0f02; background: var(--bronze);
+    border: 0; border-radius: 4px; padding: 17px 30px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background-color .15s, transform .15s;
 }
+.btn:hover { background: #efa556; }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: .65; cursor: wait; }
+.btn.quiet { background: transparent; color: var(--glass-pale); box-shadow: inset 0 0 0 1px var(--glass); }
+.btn.quiet:hover { background: #7fe08a22; }
+.decree .btn { align-self: center; }
+:focus-visible { outline: 3px solid var(--glass-pale); outline-offset: 3px; }
 
-.disclaimer {
-    background: #292020;
-    border: 1px dashed #ff4747;
-    padding: 15px;
-    text-align: center;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    color: #ffbaba;
-    font-weight: bold;
+/* First screen: smaller text, room for a longer message */
+.letter {
+    padding-top: 36vh;
+    /* full-width shade that scrolls with the text */
+    border-image: linear-gradient(to bottom, #050a0700 24vh, #050a07d0 52vh) fill 0 / 0 / 0 100vw;
 }
+.letter h1 { font-size: clamp(34px, 8.5vw, 54px); margin-bottom: 18px; }
+.letter p { font-size: 16px; line-height: 1.5; text-align: left; margin-bottom: 12px; text-shadow: 0 1px 8px #000; }
+.letter .btn { margin-top: 12px; font-size: 18px; padding: 14px 28px; }
 
-.question {
-    margin: 23px 0;
+/* Screen 2: form */
+.window {
+    position: sticky; top: 0; z-index: 2;
+    background: #050a07f5; border-bottom: 1px solid var(--lead);
+    padding: 12px 18px;
 }
+.window-in { max-width: 700px; margin: auto; display: flex; align-items: center; gap: 14px; }
+.panes { flex: 1; display: flex; gap: 3px; height: 28px; }
+.pane { flex: 1; background: #13261a; transition: background-color .4s, box-shadow .4s; }
+.pane:nth-child(odd)  { clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); }
+.pane:nth-child(even) { clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+.pane.lit { background: var(--glass); }
+.pane.lit:nth-child(3n) { background: #3fae62; }
+.pane.lit:nth-child(4n) { background: var(--bronze); }
+.pane.lit:nth-child(5n) { background: #9a77d6; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 
-.question h3 {
-    margin-bottom: 12px;
-    font-size: 16px;
+.sheet { max-width: 700px; margin: auto; padding: 44px 18px 80px; }
+.sheet > header { margin-bottom: 30px; }
+.sheet h2 { font-size: clamp(40px, 10vw, 60px); color: var(--glass-pale); }
+.sheet header p { color: var(--muted); margin-top: 10px; max-width: 54ch; }
+
+fieldset {
+    border: 1px solid var(--lead); background: var(--panel);
+    border-radius: 6px; padding: 24px 20px 20px; margin-bottom: 18px;
+    min-width: 0; scroll-margin-top: 76px;
 }
-
-.options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+fieldset.missed { border-color: var(--bronze); }
+legend { float: left; width: 100%; font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 14px; }
+legend + * { clear: both; }
+.choices { display: grid; gap: 8px; }
+@media (min-width: 620px) { .choices { grid-template-columns: 1fr 1fr; } fieldset { padding: 28px 28px 24px; } }
+.choice {
+    display: flex; gap: 12px; align-items: center;
+    min-height: 52px; padding: 10px 14px; cursor: pointer;
+    background: #11231a; border: 1px solid var(--lead); border-radius: 4px;
+    line-height: 1.3; transition: background-color .15s, border-color .15s;
 }
-
-.option {
-    background: #292929;
-    border: 1px solid #555;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.option:hover {
-    border-color: #ff4747;
-}
-
-.option.selected {
-    background: #ff4747;
-    border-color: #ff4747;
-    color: white;
-}
-
-textarea, input {
-    width: 100%;
-    padding: 13px;
-    border-radius: 10px;
-    border: 1px solid #555;
-    background: #252525;
-    color: white;
-    margin-top: 10px;
-    outline: none;
-    font-family: inherit;
-}
-
+.choice:hover { border-color: var(--glass); }
+.choice:has(:checked) { background: #1c4a2c; border-color: var(--glass); }
+.choice:has(:focus-visible) { outline: 3px solid var(--glass-pale); outline-offset: 2px; }
+.choice input { flex: none; width: 21px; height: 21px; accent-color: var(--glass); outline: none; }
+.reply { color: #f0b374; margin-top: 12px; min-height: 1.5em; }
 textarea {
-    height: 90px;
-    resize: vertical;
+    width: 100%; min-height: 130px; resize: vertical; display: block;
+    font: inherit; color: var(--text); background: #11231a;
+    border: 1px solid #4c7a5d; border-radius: 4px; padding: 13px 14px;
 }
+textarea::placeholder { color: #93aa99; }
+.trap { display: none; }
+.send { margin-top: 28px; }
+.send .btn { width: 100%; }
+.note { color: var(--muted); margin-top: 12px; text-align: center; }
+.problem { background: #2b1a0a; border: 1px solid var(--bronze); border-radius: 6px; padding: 18px; margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.actions .btn { width: auto; font-size: 18px; padding: 13px 20px; }
 
-.submit {
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 12px;
-    background: #ff3636;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
+@media (prefers-reduced-motion: no-preference) {
+    .decree > * { animation: rise .8s both cubic-bezier(.2,.7,.2,1); }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 }
-
-.submit:hover {
-    background: #d92323;
-    transform: scale(1.02);
-}
-
-#result {
-    display: none;
-    text-align: center;
-    margin-top: 25px;
-    padding: 20px;
-    background: #292020;
-    border-radius: 15px;
-    line-height: 1.7;
-}
-
-.footer {
-    text-align: center;
-    color: #888;
-    margin-top: 25px;
-    font-size: 12px;
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
-
 <body>
+<div class="backdrop"></div>
 
-<div class="container">
+<main>
+<section class="decree letter" id="welcome">
+    <h1>Feedback That Doesn't Matter</h1>
 
-    <h1>💀 DOOMSDAY 💀</h1>
-    <p class="subtitle">Officially Unofficial Movie Review</p>
+    <!-- WRITE YOUR OWN WORDS HERE. Each <p> ... </p> is one paragraph. -->
+    <p>Congratulations! You survived a full movie sitting next to me, which is harder than anything the Avengers did today. As a reward, you get homework.</p>
+    <p>This feedback will not change the movie. It will not bring back the popcorn money. Marvel will not read it, Doom will not care, and I will respectfully ignore all complaints about my commentary. But I made a whole website for this, so now you have to fill it in.</p>
+    <p>Please provide your honest feedback about the movie and the company. It helps the victim (me) improve his behaviour and overall quality. Software updates are released after every movie.</p>
+    <p>The movie was booked by the victim's bakch**d friend, who has no idea about Hyderabad. The theatre was picked with full confidence and zero knowledge of the map. All complaints about location, distance and traffic should go directly to that genius.</p>
+    <p>The victim tried his best not to do anything embarrassing, awkward or uncomfortable. If you still felt that way at any point, it was completely unintentional, and he is sorry.</p>
+    <p>Next time, only if you want to come again, please wear a jacket. The victim spent the whole movie thinking you were feeling cold and worrying about you. Doom was destroying the universe, and he was busy monitoring the AC temperature. He still doesn't know half the story.</p>
+    <p>Please answer honestly. Wrong answers will be remembered forever and mentioned at every future movie plan.</p>
+    <!-- YOUR WORDS END HERE -->
 
-    <div class="disclaimer">
-        🚨 IMPORTANT DISCLAIMER 🚨<br>
-        I went with a GIRL FRIEND.<br>
-        NOT my GIRLFRIEND. 😂<br>
-        Please don't create unnecessary love stories!
-    </div>
+    <button class="btn" id="start" type="button">OK BokaChoda let me fill the Form</button>
+</section>
 
-    <div class="question">
-        <h3>1. How was the movie? 🎬</h3>
-        <div class="options" data-name="movie">
-            <button class="option">🔥 Mind Blowing</button>
-            <button class="option">😎 Good</button>
-            <button class="option">🥱 Almost Slept</button>
-            <button class="option">💀 Doomsday for my money</button>
+<section class="decree" id="intro" hidden>
+    <h1 tabindex="-1">Doomsday Disclaimer</h1>
+    <p class="claim">I watched this movie with a <strong>friend who is a Boy</strong>.<br>Not my <s>Boyfriend</s>. The space matters.</p>
+    <p class="fine">Any love story he imagine is fan fiction. No popcorn was shared romantically. Doom has checked the CCTV.</p>
+    <button class="btn" id="next" type="button">I accept, next</button>
+</section>
+
+<section id="feedback" hidden>
+    <div class="window">
+        <div class="window-in">
+            <div class="panes" id="panes" aria-hidden="true"></div>
+            <span class="count" id="count" role="status"></span>
         </div>
     </div>
-
-    <div class="question">
-        <h3>2. How was the company? 😂</h3>
-        <div class="options" data-name="company">
-            <button class="option">🤣 Full Entertainment</button>
-            <button class="option">😌 Good Friend</button>
-            <button class="option">🤐 Mostly Silent</button>
-            <button class="option">👀 Better than the movie</button>
+    <form class="sheet" id="form" novalidate>
+        <header>
+            <h2 tabindex="-1">Doom demands feedback</h2>
+            <p>Ten questions. Tick as many boxes as you like. Your answers go straight to Himanshu, so roast responsibly.</p>
+        </header>
+        <div id="questions"></div>
+        <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send">
+            <button class="btn" id="submit" type="submit">Send my feedback To His Ass</button>
+            <p class="note" id="note" role="alert"></p>
+            <div class="problem" id="problem" role="alert" hidden>
+                <p>Doom's mail service is asleep. Your answers are safe: tap below and send them to Himanshu on WhatsApp.</p>
+                <div class="actions">
+                    <a class="btn" id="whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+                    <button class="btn quiet" id="copy" type="button">Copy answers</button>
+                </div>
+            </div>
         </div>
-    </div>
+    </form>
+</section>
 
-    <div class="question">
-        <h3>3. Who enjoyed more?</h3>
-        <div class="options" data-name="enjoyment">
-            <button class="option">🙋 Obviously Me</button>
-            <button class="option">👩 Obviously Her</button>
-            <button class="option">🤝 Both of us</button>
-            <button class="option">😴 Nobody</button>
-        </div>
-    </div>
-
-    <div class="question">
-        <h3>4. Was this movie worth the money? 💸</h3>
-        <div class="options" data-name="money">
-            <button class="option">💯 Every Rupee</button>
-            <button class="option">👍 Somehow Yes</button>
-            <button class="option">😭 Refund Please</button>
-        </div>
-    </div>
-
-    <div class="question">
-        <h3>5. Will you come for another movie? 🍿</h3>
-        <div class="options" data-name="next">
-            <button class="option">😍 Definitely</button>
-            <button class="option">😂 If you pay</button>
-            <button class="option">🤔 Let me think</button>
-            <button class="option">🏃 Never Again</button>
-        </div>
-    </div>
-
-    <div class="question">
-        <h3>6. Any special comments? 😜</h3>
-        <textarea id="comments" placeholder="Movie review, complaints, roasting, anything..."></textarea>
-    </div>
-
-    <button class="submit" onclick="submitFeedback()">
-        Submit Official Feedback 🚀
-    </button>
-
-    <div id="result"></div>
-
-    <div class="footer">
-        Made with 😂 | No Girlfriend Claims Were Made During This Movie
-    </div>
-
-</div>
+<section class="decree" id="done" hidden>
+    <h1 tabindex="-1">Friendship survived</h1>
+    <p class="claim">Your feedback has reached Himanshu.<br>The <strong>nervous reading</strong> has begun.</p>
+    <p class="fine">Final verdict: movie finished, popcorn finished, rumours not started. Thank you for your service.</p>
+</section>
+</main>
 
 <script>
-const answers = {};
+/* FormSubmit code that stands in for the email address, so visitors cannot see it. */
+const SEND_TO = "172be4195143e7dd81a1755328447144";
 
-document.querySelectorAll(".options").forEach(group => {
-    group.querySelectorAll(".option").forEach(button => {
-        button.addEventListener("click", () => {
-            group.querySelectorAll(".option").forEach(b =>
-                b.classList.remove("selected")
-            );
+/* Each option is [text, Doom's reply]. The question without options is the text box. */
+const QUESTIONS = [
+    { q: "How was the movie?", options: [
+        ["🔥 Mind blown", "Doom accepts your worship."],
+        ["😎 Pretty good", "Only \"pretty good\"? Doom is writing your name down."],
+        ["🥱 I almost slept", "The snoring was noted by three rows."],
+        ["🤷 I understood nothing", "Honest. Nobody else will admit it."] ] },
+    { q: "How was the company sitting next to you?", options: [
+        ["🤣 Full entertainment", "Expect to hear about this for the next six months."],
+        ["😌 Decent human", "Highest rating in Himanshu's career."],
+        ["🗣️ Talked too much", "It was \"explaining the timeline\". Nobody asked."],
+        ["👀 Better than the movie", "Careful. Please re-read the disclaimer."] ] },
+    { q: "Who finished the popcorn?", options: [
+        ["🍿 Me, no regrets", "A confession. The court is pleased."],
+        ["🙋 Himanshu, before the trailers ended", "This matches the evidence."],
+        ["👻 It vanished", "Classic multiverse problem."],
+        ["💸 At that price, we only looked at it", "Wise. Popcorn EMI is real."] ] },
+    { q: "What did Himanshu do during the movie?", options: [
+        ["🤓 Explained every scene", "Free commentary track included with ticket."],
+        ["😱 Reacted louder than the speakers", "Dolby would like to hire Himanshu."],
+        ["📱 Kept checking the phone", "Unforgivable. Doom would never."],
+        ["😇 Behaved perfectly", "Suspicious. Was that really Himanshu?"] ] },
+    { q: "Was it worth the ticket money?", options: [
+        ["💯 Every rupee", "The cinema thanks you."],
+        ["👍 Yes, because I didn't pay", "Financially, you are the real villain."],
+        ["😭 Refund please", "Refunds are available in another universe."],
+        ["🪑 Only for the AC and the seat", "A fair review of the AC."] ] },
+    { q: "Which character are you after this movie?", options: [
+        ["🦹 Doom, obviously", "There is only one Doom. Fine, two."],
+        ["🦸 The hero who saves everyone", "Start by saving some popcorn."],
+        ["🧍 Ek chutiya jo beard shave krk aaya tha", "The only one with common sense."],
+        ["😴 Rapido wale Bhaiya with wrong Ride booking", "Best performance of the night."] ] },
+    { q: "Rate Himanshu's movie-planning skills", options: [
+        ["🏆 Nick Fury level", "The certificate is already printing."],
+        ["🙂 Passed with grace marks", "A pass is a pass."],
+        ["🗺️ Got lost in the parking", "The true Doomsday was level B2."],
+        ["🚨 Never let Himanshu plan again", "Too late. The next plan is already in motion."] ] },
+    { q: "What do we tell people who ask \"so... you two?\"", options: [
+        ["🤝 Just friends", "Correct answer. Full marks."],
+        ["📜 Show them the disclaimer", "That is exactly why it exists."],
+        ["🏃 Run", "Tactical and effective."],
+        ["🎟️ Apni G**d na marao tumse koi matlb", "Case closed."] ] },
+    { q: "Would you watch another movie with Himanshu?", options: [
+        ["🍿 Yes, book it", "The booking app is already open."],
+        ["💳 Yes, only iff his loudu friend should not book the tickets", "Negotiation skills: supervillain."],
+        ["🤔 Let me think", "Doom gives you until the next trailer."],
+        ["🙅 No, one Doomsday was enough", "Respect. Honest feedback is still feedback."] ] },
+    { q: "Additional comments", placeholder: "Reviews, complaints, roasts, popcorn bills..." }
+];
 
-            button.classList.add("selected");
-            answers[group.dataset.name] = button.innerText;
+const $ = id => document.getElementById(id);
+const form = $("form");
+
+/* Build the questions and one glass pane for each */
+QUESTIONS.forEach((item, i) => {
+    $("panes").append(Object.assign(document.createElement("span"), { className: "pane" }));
+
+    const box = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = `${i + 1}. ${item.q}`;
+    box.append(legend);
+
+    if (item.options) {
+        const list = Object.assign(document.createElement("div"), { className: "choices" });
+        const reply = Object.assign(document.createElement("p"), { className: "reply" });
+        reply.setAttribute("aria-live", "polite");
+        item.options.forEach(([text, response]) => {
+            const label = Object.assign(document.createElement("label"), { className: "choice" });
+            const input = Object.assign(document.createElement("input"), { type: "checkbox", name: `q${i}`, value: text });
+            input.addEventListener("change", () => {
+                reply.textContent = input.checked ? response : "";
+                box.classList.remove("missed");
+                $("note").textContent = "";
+                updateProgress();
+            });
+            label.append(input, text);
+            list.append(label);
         });
-    });
+        box.append(list, reply);
+    } else {
+        const area = Object.assign(document.createElement("textarea"), {
+            name: `q${i}`, placeholder: item.placeholder, maxLength: 3000
+        });
+        area.setAttribute("aria-label", `${item.q} (optional)`);
+        area.addEventListener("input", updateProgress);
+        box.append(area);
+    }
+    $("questions").append(box);
 });
 
-function submitFeedback() {
-    const questions = ["movie", "company", "enjoyment", "money", "next"];
+function answerTo(i) {
+    return new FormData(form).getAll(`q${i}`).join(", ").trim();
+}
 
-    const missing = questions.some(q => !answers[q]);
+function updateProgress() {
+    let done = 0;
+    [...$("panes").children].forEach((pane, i) => {
+        const answered = Boolean(answerTo(i));
+        pane.classList.toggle("lit", answered);
+        done += answered;
+    });
+    $("count").textContent = `${done} of ${QUESTIONS.length}`;
+}
+updateProgress();
 
-    if (missing) {
-        alert("Oi! Answer all questions first 😂");
+function show(id) {
+    ["welcome", "intro", "feedback", "done"].forEach(s => $(s).hidden = s !== id);
+    document.body.classList.toggle("reading", id === "feedback");
+    window.scrollTo(0, 0);
+    $(id).querySelector("[tabindex='-1']").focus({ preventScroll: true });
+}
+$("start").addEventListener("click", () => show("intro"));
+$("next").addEventListener("click", () => show("feedback"));
+
+/* All questions with their answers, in order */
+function collect() {
+    return QUESTIONS.map((item, i) => [`Q${i + 1} ${item.q}`, answerTo(i) || "No comments. Suspicious silence!"]);
+}
+const asText = () => collect().map(([q, a]) => `${q}\n${a}`).join("\n\n");
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if ($("submit").disabled) return;
+
+    const boxes = [...$("questions").children];
+    const missed = boxes.filter((box, i) => QUESTIONS[i].options && !answerTo(i));
+    boxes.forEach(box => box.classList.toggle("missed", missed.includes(box)));
+    if (missed.length) {
+        $("note").textContent = `${missed.length} unanswered. Doom sees everything.`;
+        missed[0].scrollIntoView({ block: "start" });
+        missed[0].querySelector("input").focus({ preventScroll: true });
         return;
     }
 
-    const comments = document.getElementById("comments").value;
+    $("submit").disabled = true;
+    $("submit").textContent = "Sending...";
+    $("note").textContent = "";
+    $("problem").hidden = true;
 
-    const result = document.getElementById("result");
+    try {
+        const response = await fetch(`https://formsubmit.co/ajax/${SEND_TO}`, {
+            method: "POST",
+            signal: AbortSignal.timeout(12000),
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+                _subject: "Doomsday feedback has arrived",
+                _template: "table",
+                _honey: form.elements._honey.value,
+                ...Object.fromEntries(collect())
+            })
+        });
+        const result = await response.json();
+        if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
+        show("done");
+    } catch (error) {
+        console.error("Feedback not sent:", error);
+        $("whatsapp").href = `https://wa.me/?text=${encodeURIComponent("Doomsday feedback\n\n" + asText())}`;
+        $("problem").hidden = false;
+        $("problem").scrollIntoView({ block: "center" });
+    } finally {
+        $("submit").disabled = false;
+        $("submit").textContent = "Send my feedback";
+    }
+});
 
-    result.style.display = "block";
-
-    result.innerHTML = `
-        <h2>🎉 FEEDBACK RECEIVED 🎉</h2>
-        <p><b>Movie:</b> ${escapeHTML(answers.movie)}</p>
-        <p><b>Company:</b> ${escapeHTML(answers.company)}</p>
-        <p><b>Enjoyment:</b> ${escapeHTML(answers.enjoyment)}</p>
-        <p><b>Money:</b> ${escapeHTML(answers.money)}</p>
-        <p><b>Next Movie:</b> ${escapeHTML(answers.next)}</p>
-        <p><b>Comments:</b> ${escapeHTML(comments || "No comments. Suspicious silence! 😂")}</p>
-        <br>
-        <h3>📢 FINAL VERDICT</h3>
-        <p>Movie completed. Friendship survived.</p>
-        <p>No relationship confirmed. No rumours allowed. 🤣</p>
-        <h2>THANK YOU! 🍿</h2>
-    `;
-
-    result.scrollIntoView({ behavior: "smooth" });
-}
-
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+$("copy").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(asText());
+        $("copy").textContent = "Copied";
+    } catch {
+        $("copy").textContent = "Couldn't copy, use WhatsApp";
+    }
+});
 </script>
-
 </body>
 </html>
